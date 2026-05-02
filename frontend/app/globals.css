@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #1c1008;
+  --bg-secondary: #2a1a0e;
+  --bg-card: #231409;
+  --gold-primary: #c4a050;
+  --gold-light: #dcb969;
+  --gold-dim: #8c6832;
+  --text-primary: #e8d5a3;
+  --text-secondary: #a08050;
+  --text-muted: #6b4e2a;
+  --border: #3d2410;
+}
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgba(196, 160, 80, 0.06), transparent 60%),
+    radial-gradient(800px 400px at 100% 100%, rgba(196, 160, 80, 0.04), transparent 70%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(196, 160, 80, 0.35);
+  color: #fff8e3;
+}
+
+/* Custom scrollbar so it matches the warm theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #1c1008;
+}
+::-webkit-scrollbar-thumb {
+  background: #3d2410;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5a3818;
+}
+
+/* Inputs share a single, consistent warm look */
+.shepherd-input {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem 0.875rem;
+  color: var(--text-primary);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+.shepherd-input::placeholder {
+  color: var(--text-muted);
+}
+.shepherd-input:focus {
+  outline: none;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px rgba(196, 160, 80, 0.15);
+}
+.shepherd-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+textarea.shepherd-input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Custom radio + checkbox */
+.shepherd-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--bg-secondary);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.shepherd-option:hover {
+  border-color: var(--gold-dim);
+  background-color: #321e10;
+}
+.shepherd-option[data-checked="true"] {
+  border-color: var(--gold-primary);
+  background-color: #321e10;
+  box-shadow: 0 0 0 1px rgba(196, 160, 80, 0.35) inset;
+}
+.shepherd-option[data-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.shepherd-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(196, 160, 80, 0.35) 25%,
+    rgba(196, 160, 80, 0.55) 50%,
+    rgba(196, 160, 80, 0.35) 75%,
+    transparent 100%
+  );
+}
+
+.shepherd-section-label {
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  color: var(--gold-primary);
+  font-weight: 600;
+}
+
+.shepherd-callout {
+  border-left: 3px solid var(--gold-primary);
+  background-color: rgba(196, 160, 80, 0.06);
+  padding: 1rem 1.125rem;
+  border-radius: 0 6px 6px 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.shepherd-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.shepherd-button-primary {
+  width: 100%;
+  background-color: var(--gold-primary);
+  color: #1c1008;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 1.25rem;
+  border-radius: 6px;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+.shepherd-button-primary:hover:not(:disabled) {
+  background-color: var(--gold-light);
+}
+.shepherd-button-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.shepherd-button-ghost {
+  border: 1px solid var(--gold-primary);
+  color: var(--gold-light);
+  background-color: transparent;
+  padding: 0.55rem 0.95rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.shepherd-button-ghost:hover:not(:disabled) {
+  background-color: rgba(196, 160, 80, 0.1);
+  border-color: var(--gold-light);
+}
+.shepherd-button-ghost:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Smooth scroll behavior for in-page navigation */
+html {
+  scroll-behavior: smooth;
+}
